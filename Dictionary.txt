@@ -1,0 +1,88 @@
+Dictionary=========
+#Dictionary :Dictionary is a collection of (key,value) pairs
+ex: x={"name":"Ajay","age":25,"city":"pune"}
+         k      v     k    v    k      v
+"""
+Dictionary properties:
+
+1.No insertion order
+
+2.No duplicate keys but duplicate values allowed
+  ex: x={"age":60,"weight":60}
+
+3.No indexing
+
+4.Dictionary is a mutable object--->changes and modifications allowed
+                                    i.e we can insert,remove and modify
+
+5.If we pass the key,we get the value
+   print(x["age"])------>25
+"""
+========================================
+
+x={}
+print(type(x))
+
+x={'a':10,'b':20}
+print(x,type(x),len(x))
+
+#IF we pass the key,we get the value
+print(x['a'])
+print(x['b'])
+
+#duplicate keys are not allowed
+x={'a':10,'b':20,'b':30,'a':40} #LAtest a and latest b is considered
+print(x,len(x))
+print(x['a'])
+print(x['b'])
+
+#modifying adding and removing elements from a dictionary
+x={"name":"Ajay","age":25}
+print(x)
+#modify the age to 28
+x["age"]=28
+print(x)
+#adding a new key--->city
+x["city"]="chennai"
+print(x)
+#methods of a dictionary
+#get():To get a particular key
+print(x.get("name"))
+
+#keys():prints all the keys
+print(x.keys())
+
+#values():prints all the values
+print(x.values())
+
+#items():prints all the keys,values
+print(x.items())
+
+#removing the age
+x.pop("age")
+print(x)
+
+#clearing all the elements
+x.clear()
+print(x)
+
+==========================================================
+
+<class 'dict'>
+{'a': 10, 'b': 20} <class 'dict'> 2
+10
+20
+{'a': 40, 'b': ''} 2
+40
+
+{'name': 'Ajay', 'age': 25}
+{'name': 'Ajay', 'age': 28}
+{'name': 'Ajay', 'age': 28, 'city': 'chennai'}
+Ajay
+dict_keys(['name', 'age', 'city'])
+dict_values(['Ajay', 28, 'chennai'])
+dict_items([('name', 'Ajay'), ('age', 28), ('city', 'chennai')])
+{'name': 'Ajay', 'city': 'chennai'}
+{}
+
+======================================================================

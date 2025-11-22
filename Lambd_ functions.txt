@@ -1,0 +1,97 @@
+#Lambda functions:
+#Function without anyname
+#If function doesnt have a name, then how to call it
+#assign the function to a variable and the variable behaves like the function name
+#synatax for defining lambda function
+#lambda arguments :expression
+#we can have any no of arguments but only one expression
+
+#Lambda Function to square a number
+f=lambda x:x**2
+print(f(10))
+
+#Note: For lambda function,we can have multiple arguments but only one expressions
+#ex:2
+p=lambda x,y:x*y
+print(p(20,30))
+
+100
+600
+
+==================================
+#using lambda, as an argument to other functions like filter(),map()
+
+#filter() : for filtering based on data
+
+#filter() function takes 2 arguments
+#1.lambda as 1st argument
+#2.collections like list,tuple
+
+list1=[10,20,30,40,50,60,70]
+#Task: Filter only those whose value is above 40
+res=list(filter(lambda x:x>40,list1)) #here x is each element of the list, which is of type int
+print(res,type(res))
+
+#ex:2
+emps=[[101,"ajay",10000,'m',11,'hyd'],
+      [102,"rahul",20000,'m',12,'pune'],
+      [103,'priya',30000,'f',13,'hyd'],
+      [104,'anitha',40000,'f',11,'hyd'],
+      [105,'james',50000,'m',12,'pune']
+     ]
+#Task1 : Filter only "hyd" employee records
+hyd_recs=list(filter(lambda x:x[5]=="hyd",emps)) #here x is each element of type list
+print(hyd_recs)
+print("\n")
+
+#Task 2: Filter only male emp records
+male_recs=list(filter(lambda x:x[3]=='m',emps))
+print(male_recs)
+print("\n")
+
+#Task 3: Filter those emps whose salaries above 30000 and should belong to dno 12
+res2=list(filter(lambda x:x[2]>30000 and x[4]==12,emps))
+print(res2)
+
+[50, 60, 70] <class 'list'>
+[[101, 'ajay', 10000, 'm', 11, 'hyd'], [103, 'priya', 30000, 'f', 13, 'hyd'], [104, 'anitha', 40000, 'f', 11, 'hyd']]
+
+
+[[101, 'ajay', 10000, 'm', 11, 'hyd'], [102, 'rahul', 20000, 'm', 12, 'pune'], [105, 'james', 50000, 'm', 12, 'pune']]
+
+
+[[105, 'james', 50000, 'm', 12, 'pune']]
+
+=====================================================
+
+#map() :for each element transformation
+#map() also takes 2 arguments
+#1.lambda
+#2.collections like list
+
+#ex:1
+list1=[10,20,30,40,50]
+#task :adding 5 to each element of the list
+res=list(map(lambda x:x+5,list1)) #here x is each element of list of type int
+print(res)
+
+#ex:2
+emps=[[101,"ajay",10000,'m',11,'hyd'],
+      [102,"rahul",20000,'m',12,'pune'],
+      [103,'priya',30000,'f',13,'hyd'],
+      [104,'anitha',40000,'f',11,'hyd'],
+      [105,'james',50000,'m',12,'pune']
+     ]
+#Task1 : Adding 5000 to the sals of each employee as bonus
+res2=list(map(lambda x:[x[0],x[1],x[2]+5000,x[3],x[4],x[5]],emps))
+print(res2)
+
+#Task2 : TRansform each empname to start with uppercase character
+res3=list(map(lambda x:[x[0],x[1].capitalize(),x[2],x[3],x[4],x[5]],emps))
+print(res3)
+
+[15, 25, 35, 45, 55]
+[[101, 'ajay', 15000, 'm', 11, 'hyd'], [102, 'rahul', 25000, 'm', 12, 'pune'], [103, 'priya', 35000, 'f', 13, 'hyd'], [104, 'anitha', 45000, 'f', 11, 'hyd'], [105, 'james', 55000, 'm', 12, 'pune']]
+[[101, 'Ajay', 10000, 'm', 11, 'hyd'], [102, 'Rahul', 20000, 'm', 12, 'pune'], [103, 'Priya', 30000, 'f', 13, 'hyd'], [104, 'Anitha', 40000, 'f', 11, 'hyd'], [105, 'James', 50000, 'm', 12, 'pune']]
+
+

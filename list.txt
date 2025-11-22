@@ -1,0 +1,123 @@
+Collections in python
+#Collections:4Types
+#1.List------->[ ]
+#2.Tuple------>( )
+#3.Set-------->{ }
+#4.Dictionary->{k:v}
+
+=====================================
+
+List-------
+#1. List : holding group of values
+
+#List Properties
+
+#1)-List represented using []
+
+#2) allows both homogeneous(similar) and heterogeneous(dissimilar)
+   x=[10,20,30,40,50] ------->homogeneous
+   y=[101,"Ajay",80970.40]--->heterogeneous
+
+#3)List allows duplicates ----->x=[10,20,30,40,50,10,20,30]
+
+#4)List is ordered ---->how the elements are inserted in same order they are stored
+
+#5)List is a mutable object--->Changes and modifications are allowed
+
+#6) List supports indexing : 2 types of indexing
+       0   1  2  3 4 ---->positive index/forward index
+    x=[10,20,30,40,50]
+       -5 -4 -3 -2 -1---->Negative indexing/backward index
+	   
+	   x=[10,20,30,40,50]
+print(x)
+#modifying the list element
+x[2]=35
+print(x)
+#printing particualr element from a list using index
+print(x[0])
+print(x[1])
+print(x[-2])
+
+#printing 1st 3 elements
+print(x[0:3]) #upper bound is excluded
+
+[10, 20, 30, 40, 50]
+[10, 20, 35, 40, 50]
+10
+20
+[10, 20, 35]
+
+#List functions
+x=[30,40,10,20,50]
+print(x)
+print(len(x))
+print(max(x))
+print(min(x))
+print(sum(x))
+avg=sum(x)/len(x)
+print(avg)
+print(sorted(x)) #prints in ascending order
+print(sorted(x,reverse=True))
+
+[30, 40, 10, 20, 50]
+5
+50
+10
+150
+30.0
+[10, 20, 30, 40, 50]
+[50, 40, 30, 20, 10]
+
+======================================
+
+#List methods
+
+x=[10,20,30,40,50]
+#1.append() :For appending an element at the end of the list
+x.append(60)
+print(x,len(x))
+
+#2.extend() :For extending a list with the elements of other list
+y=[15,25,35,45,55]
+x.extend(y)
+print(x,len(x))
+
+#3.insert(index,value) :For inserting at the desired position
+x.insert(2,25)
+print(x)
+
+#4.index(element)
+print(x.index(30))
+
+#4.pop(index) :removing element based on index
+x.pop(2)
+print(x)
+
+#5.remove() : removing element based on value
+x.remove(40)
+print(x)
+
+#6.sort() :for sorting elements of a list
+x=[5,3,4,1,2]
+x.sort()
+print(x)
+
+#7.reverse() :for reversing a list
+x.reverse()
+print(x)
+
+#8.count: To count the no of occurences of a element in the list
+medals=["Ind","Aus","Eng","Ind","Aus","Eng","Ind","Jap","Ind"]
+print(medals.count("Ind"))
+
+[10, 20, 30, 40, 50, 60] 6
+[10, 20, 30, 40, 50, 60, 15, 25, 35, 45, 55] 11
+[10, 20, 25, 30, 40, 50, 60, 15, 25, 35, 45, 55]
+3
+[10, 20, 30, 40, 50, 60, 15, 25, 35, 45, 55]
+[10, 20, 30, 50, 60, 15, 25, 35, 45, 55]
+[1, 2, 3, 4, 5]
+[5, 4, 3, 2, 1]
+4
+

@@ -1,0 +1,206 @@
+x=10
+y=20
+print(x)
+print(id(x))
+print(type(x))
+
+print(y)
+print(id(y))
+print(type(y))
+a=10
+print(a)
+print(id(a))
+
+#Datatypes :2 Types
+#1.Fundamental Datatypes: object holding single value
+ex: x=10
+#Fundamental Datatypes are of 5 types
+"""
+   1)int  ------->age=25
+   2)float ------>ht=6.3
+   3)boolean----->True/False
+   4)string ----->city="hyderabad"
+   5)Complex ----> x+jy
+"""
+#2.Collection DAtatypes: Object holding group of values :4 Types
+
+#1.List --------> [ ]  ex: dnos=[11,12,13,14] --->any datype allowed within list
+#
+  ---------------------------------------------------------------------------
+#2.Tuple -------> ( )      x=(10,20,30,40,50) -->any datatype allowed
+
+  ---------------------------------------------------------------------------
+#3.Set   -------> { }      y={10,20,30,40,50} -->mutables not allowed
+
+
+  ---------------------------------------------------------------------------
+#4.Dictionary---> {k:v} --->Dictionary ,collection of key and value pairs
+                            w={"name":"Ajay","age":25}
+                                 k      v      k    v
+#=============================================================================
+#There are 2 types of objects in python
+#1.Immutable objects
+#    -Objects which doesnt allow to change or modify its content
+#     ex: all fundamental datatypes,Tuple
+
+#2.Mutable objects
+#   -Objects which allow to change or modify its content
+#    ex: List,set,dictionary
+#==============================================================================
+
+
+#String :sequence collection of characters
+#In python, a string is represented using
+#1.single quote(' ')
+#2.double quote(" ")
+#3.Triple quote('''  ''')
+
+#String supports 2 types of indexes:
+#1.positive Index or forward index--->index starts from left to right
+#                                 --->index starts with 0
+#2.Negative Index or backward index-->index starts from right to left
+#                                  --->index starts with -1
+#  0123456789----->positive index
+x="Data Science"
+#             -1--->Negative index
+
+print(x[0])
+print(x[2])
+
+print(x[-1])
+print(x[-3])
+#Extract--->"Data"
+print(x[0:4]) #Always upper bound is excluded
+#===============================================================================
+#String methods:
+
+#1.upper(): To print in uppercase
+x="data science"
+print(x.upper())
+
+#2.lower(): To print in lower case
+x="ARIFICIAL INTELLIGENCE"
+print(x.lower())
+
+#3.capitalize() :for capitalizing the 1st character of a string
+x="india"
+print(x.capitalize())
+
+#4.title() :For capitalizing the 1st character of each word in a string
+x="mahendra singh dhoni"
+print(x.title())
+
+#ex:2
+emps="rahul,ajay,miller,blake,james,john,amar,rajesh"
+print(emps.title())
+
+#5.replace() :for replacing a portion of a string
+x="Rohith is the captain of India"
+print(x.replace("Rohith","Gill"))
+
+#6.count() :To count the no of occurences of a substring or a character
+medals="Ind,Jap,Eng,Aus,Ind,Eng,Jap,Ind,Aus,Eng"
+print(medals.count("Ind"))
+print(medals.count("A"))
+#=============================================================================
+#7.format():For substitutions
+x="{} is the trending Technolgy currently"
+print(x.format("Data Science"))
+#ex:2
+y="{} is the {} of {}"
+print(y.format("Delhi","capital","India"))
+print(y.format("Python","most popular","all languages"))
+
+import datetime as d
+p=str(d.datetime.now())
+
+z="Todays date is {}"
+print(z.format(p))
+#======================================================================
+#8.find() :To check whether a sub-string is avaialble or not
+#if available it returns the 1st character index position of sub-string
+#else it returns -1
+
+x="Python is easier than Java"
+print(x.find("Java"))
+print(x.find("Python"))
+print(x.find("spark"))
+
+#=================================================================================
+#9.split() :If we split a string,we get a list
+
+x="welcome to Datascience"
+#print-->only Datascience from the above
+y=x.split(" ")
+print(y,type(y))
+print(y[2])
+
+#ex:2
+emp="101,Ajay,90000,Manager"
+#Print--->Name and designation
+y=emp.split(",")
+print(y,type(y))
+print(y[1],y[3])
+
+date=["16","11","2025"]
+res="-".join(date)
+print(res,type(res))
+
+emps=["Ajay","Rohith","Miller"]
+res=" ".join(emps)
+print(res,type(res))
+
+===output
+=================
+D
+t
+e
+n
+Data
+DATA SCIENCE
+arificial intelligence
+India
+Mahendra Singh Dhoni
+Rahul,Ajay,Miller,Blake,James,John,Amar,Rajesh
+Gill is the captain of India
+3
+2
+Data Science is the trending Technolgy currently
+Delhi is the capital of India
+Python is the most popular of all languages
+Todays date is 2025-11-16 16:57:22.621578
+22
+0
+-1
+['welcome', 'to', 'Datascience'] <class 'list'>
+Datascience
+['101', 'Ajay', '90000', 'Manager'] <class 'list'>
+Ajay Manager
+16-11-2025 <class 'str'>
+Ajay Rohith Miller <class 'str'>
+D
+t
+e
+n
+Data
+DATA SCIENCE
+arificial intelligence
+India
+Mahendra Singh Dhoni
+Rahul,Ajay,Miller,Blake,James,John,Amar,Rajesh
+Gill is the captain of India
+3
+2
+Data Science is the trending Technolgy currently
+Delhi is the capital of India
+Python is the most popular of all languages
+Todays date is 2025-11-16 16:57:22.639419
+22
+0
+-1
+['welcome', 'to', 'Datascience'] <class 'list'>
+Datascience
+['101', 'Ajay', '90000', 'Manager'] <class 'list'>
+Ajay Manager
+16-11-2025 <class 'str'>
+Ajay Rohith Miller <class 'str'>

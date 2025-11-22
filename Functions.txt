@@ -1,0 +1,99 @@
+Functions
+#Functions:
+#-Block of stmts which performs particular task
+#-Functions are not executed automatically,
+#-To execute functions,we need to make a function call
+
+#-Functions are defined by using a keyword def
+#-all the stmts within the function should follow the indentation
+
+#syntax:
+def functionname(arguments):
+  stmt1
+  stmt2
+  stmt3
+  stmt4
+  return stmt
+
+#specifying arguments and returntype is optional
+
+#ex:1 Function to display a msg
+
+def message():      #Function definition
+  print("Hello")
+  print("Good Evening!!!!")
+
+message()  #calling a function--->then only stmts within the function executes
+message()  #one more time function executes
+
+#Advantage :Code re-usability
+
+
+Hello
+Good Evening!!!!
+Hello
+Good Evening!!!!
+
+#ex:2 Functions with arguments
+def add(x,y): #2 arguments
+  z=x+y
+  print("z=",z)
+
+add(10,20)
+
+z= 30
+
+
+#Functions with arguments and return type
+def add(x,y):  #with 2 arguments
+  z=x+y
+  return z     #with return type
+
+print(add(30,40)) #whatever the function returns will be stored within the function call
+p=add(30,40)
+print(p)
+
+#advantage of returntype -->the computed result of a function,if to be used in the
+#later part of the program then use return stmt
+
+70
+70
+
+==========
+
+#Advantage of return stmt
+#compute tax(10%) and also compute netsal
+
+sal=80000
+def compute():
+  tax=sal*0.10
+  return tax
+
+t=compute() #whatever the function returns will be stored by the function call
+            #and is assigned to variable t
+netsal=sal-t
+print("NETSAL=",netsal)
+
+NETSAL= 72000.0
+
+#Lambda functions:
+#Function without anyname
+#If function doesnt have a name, then how to call it
+#assign the function to a variable and the variable behaves like the function name
+#synatax for defining lambda function
+#lambda arguments :expression
+#we can have any no of arguments but only one expression
+
+#Lambda Function to square a number
+f=lambda x:x**2
+print(f(10))
+
+#Note: For lambda function,we can have multiple arguments but only one expressions
+#ex:2
+p=lambda x,y:x*y
+print(p(20,30))
+
+
+
+
+

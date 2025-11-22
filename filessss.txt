@@ -1,0 +1,310 @@
+Working with Files
+#open() :For opening a file
+#read() :for reading a File
+#write():for writing data to a file
+#append():for appending data to a File
+
+#whenever we open a file, we need to say for what purpose you are opening the file
+#i.e we need to specify the mode i.e read,write,append etc
+
+#Various modes are :
+#1)r ------->for reading(default mode)
+#2)w-------->for writing data to a file
+#  if file already exists and has data in it->it removes the previous data and writes
+#  if file doesnt exist-->it creates a new file and writes
+
+#3)a ------->for appending data to the existing file
+#  if file already exists->it appends data at the end
+#  if file doesnt exist-->it creates a new file and appends
+
+#w+ --->for both writing and reading
+#   --->here the previous data in the file gets removed
+
+#r+ --->for reading and writing
+#------>here the previous data is not removed
+#------>here cursor will point to the beginning of the file
+
+#a+ --->for appending and reading
+#------>here the previous data is not removed
+#------>here the cursor will point to the end of the file
+#===================================================================
+#For Reading data from a file-->we have 3 methods
+#1.read()    :reads the entire file and returns multiline string
+#2.readline():reads a particular line and returns single line string
+#3.readlines():reads the entire file and creates a list
+#        in the file how many lines we have, those many elements in the list
+#        if files has 10 lines--->then we see 10 elements in the list
+
+#Ex:1  Reading data from a file
+#say--->pwd--->present wotking directory---->"/content"
+f=open("/content/demo1.txt",mode="r") #f is the file object created for reading only
+print(f.read()) #reads the entire file
+f.close()
+
+================
+1. Python is Simple
+2. Python is user-friendly
+3. Python supports interactive mode
+4. Python supports 89300 modules
+5. Python has many built-in libraries
+6. Python supports object-oriented programming
+7. Python supports all major databases
+8. Python is dynamic typed
+9. Python provides simple syntaxes
+10.Python is extensible.
+
+
+
+==========================================
+pwd---
+/content
+
+#tell() and seek()
+#tell():tells where curently the cusror is
+#seek():moving the cursor to the desired position
+f=open("/content/demo1.txt",mode="r")
+print(f.tell())  #cursor--->at the start of the file
+print(f.read())  #cursor--->at the end of the file
+print(f.tell())  #  "               "
+f.seek(7)
+print(f.tell())
+print(f.read())
+f.seek(0)
+print(f.read(9))
+f.close()
+
+
+=========================
+
+0
+1. Python is Simple
+2. Python is user-friendly
+3. Python supports interactive mode
+4. Python supports 89300 modules
+5. Python has many built-in libraries
+6. Python supports object-oriented programming
+7. Python supports all major databases
+8. Python is dynamic typed
+9. Python provides simple syntaxes
+10.Python is extensible.
+335
+7
+on is Simple
+2. Python is user-friendly
+3. Python supports interactive mode
+4. Python supports 89300 modules
+5. Python has many built-in libraries
+6. Python supports object-oriented programming
+7. Python supports all major databases
+8. Python is dynamic typed
+9. Python provides simple syntaxes
+10.Python is extensible.
+1. Python
+=============================================
+#readline():Reads a particular line and ctrl goes to next line by default
+f=open("/content/demo1.txt",mode="r")
+print(f.tell())
+print(f.readline())
+print(f.tell())
+print(f.readline())
+print(f.tell())
+print(f.readline())
+print(f.tell())
+f.seek(10)
+print(f.readline())
+f.close()
+=========================
+0
+1. Python is Simple
+
+21
+2. Python is user-friendly
+
+49
+3. Python supports interactive mode
+
+86
+is Simple
+
+=============================================
+#Read or print only the 4th line
+f=open("/content/demo1.txt",mode="r")
+f.readline()
+f.readline()
+f.readline()
+print(f.readline())
+4. Python supports 89300 modules
+
+
+#using for loop reading the 4thline
+f=open("/content/demo1.txt",mode="r")
+for p in range(1,4):
+  f.readline()
+print(f.readline())
+f.close()
+
+4. Python supports 89300 modules
+
+==================================
+
+replace a particular word/words in a file
+f=open("/content/demo1.txt",mode="r")
+x=f.read() #x is multiline string
+#word count-->how many times "python" has occured in this file
+print(x.count("Python"))
+y=x.replace("Python","Java")
+print(y)
+================
+
+10
+1. Java is Simple
+2. Java is user-friendly
+3. Java supports interactive mode
+4. Java supports 89300 modules
+5. Java has many built-in libraries
+6. Java supports object-oriented programming
+7. Java supports all major databases
+8. Java is dynamic typed
+9. Java provides simple syntaxes
+10.Java is extensible.
+
+=================================
+#readlines() :readlines all lines in a file and creates a list with \n behavior
+#             If 10lines in a file then 10 elements in the list
+f=open("/content/demo1.txt",mode="r")
+x=f.readlines()
+print(x,type(x),len(x))
+
+#Reading only the 4th line
+print(x[3])
+====================
+
+['1. Python is Simple\n', '2. Python is user-friendly\n', '3. Python supports interactive mode\n', '4. Python supports 89300 modules\n', '5. Python has many built-in libraries\n', '6. Python supports object-oriented programming\n', '7. Python supports all major databases\n', '8. Python is dynamic typed\n', '9. Python provides simple syntaxes\n', '10.Python is extensible.'] <class 'list'> 10
+4. Python supports 89300 modules
+
+#write operations:
+#Python code to create a new file and write data into it
+f=open("/content/students.txt",mode="w") #here file object f is created only for writing data
+#IT creates a file and writes
+f.write("501,Ajay,CSE,90")
+f.write("\n502,Ramesh,ECE,70")
+f.write("\n503,Ram,CSE,80")
+f.close()
+=============================================
+
+#Python code to create a new file and write data into it
+#w+ mode:
+f=open("/content/students2.txt",mode="w+") #here file object f is created for write/Read data
+data='''501,Ajay,CSE,90
+502,Ramesh,ECE,70
+503,Ram,CSE,80
+'''
+f.write(data)
+f.seek(0)
+print(f.read())
+f.close()
+501,Ajay,CSE,90
+502,Ramesh,ECE,70
+503,Ram,CSE,80
+======================================================
+
+#r+ mode:
+f=open("/content/students2.txt",mode="r+") #here file object f is created for write/Read data
+print(f.read())
+f.write("504,Rajesh,CSE,60")
+f.write("\n505,Amresh,CSE,50")
+f.seek(0)
+print(f.read())
+f.close()
+
+#It reads the existing data(3lines) and to that adding(writing) 2 more lines
+#but without read(),directly if we write data-->it overwrites the data
+501,Ajay,CSE,90
+502,Ramesh,ECE,70
+503,Ram,CSE,80
+
+501,Ajay,CSE,90
+502,Ramesh,ECE,70
+503,Ram,CSE,80
+504,Rajesh,CSE,60
+505,Amresh,CSE,50
+==================================================
+ls
+sample_data/  students2.txt  students.txt
+cat /content/students2.txt
+
+
+501,Ajay,CSE,90
+502,Ramesh,ECE,70
+503,Ram,CSE,80
+504,Rajesh,CSE,60
+505,Amresh,CSE,50
+
+#a+ mode: appending and reading
+f=open("/content/emps.csv",mode="a+") #It creates a new file and appends data
+data='''
+101,Ajay,50000,11,Hyd
+102,Rahul,60000,12,Pune
+103,Ajith,70000,13,Chennai
+'''
+f.write(data) #appending data to a file
+f.seek(0)
+print(f.read())
+f.close()
+
+
+
+101,Ajay,50000,11,Hyd
+102,Rahul,60000,12,Pune
+103,Ajith,70000,13,Chennai
+
+==============================================================
+x=[10,20,30,40,50,60]
+#extract first 3 elements
+print(x[0:3]) #upper bound excluded
+print(x[ :3])
+
+#extract last 3 elements
+print(x[-3: ])
+print(x[3: ])
+
+[10, 20, 30]
+[10, 20, 30]
+[40, 50, 60]
+[40, 50, 60]
+
+cat /content/students2.txt
+
+501,Ajay,CSE,90
+502,Ramesh,ECE,70
+503,Ram,CSE,80
+504,Rajesh,CSE,60
+505,Amresh,CSE,50
+
+#read only the last 2lines from the above file(students2.txt)
+f=open("/content/students2.txt",mode="r")
+x=f.readlines() #here x is a list with 5 elements(lines)
+y=x[-2:] #A new list with last 2 elements(last 2 lines)
+print(y)
+for p in y: #printing the 2 lines using for loop
+  print(p)
+f.close()
+
+['502,Ramesh,ECE,70\n', '503,Ram,CSE,80\n']
+502,Ramesh,ECE,70
+
+503,Ram,CSE,80
+
+#read only the first 2lines from the above file(students2.txt)
+f=open("/content/students2.txt",mode="r")
+x=f.readlines() #here x is a list with 5 elements(lines)
+y=x[0:2] #A new list with first 2 elements(first 2 lines)
+print(y)
+for p in y: #printing the 2 lines using for loop
+  print(p)
+f.close()
+
+['\n', '501,Ajay,CSE,90\n']
+
+
+501,Ajay,CSE,90

@@ -1,0 +1,49 @@
+IF-else
+
+#syntax for if-else:
+
+if(condition):
+  stmt1
+  stmt2 ------>Block1
+  stmt3
+  stmt4
+else:
+  stmt5
+  stmt6------->Block2
+  stmt7
+  stmt8
+If the condition is True then the stmts within the if-block(block1) executes
+if the condition is False then the stmts within the else block(block2)executes
+
+
+#Check whether a given number is positive or negative
+x=-5
+if(x>0):
+  print(x,"is a positive number")
+else:
+  print(x,"is a Negative number")
+  
+  -5 is a Negative number
+  
+  
+  #Check whether a given number is even or odd
+x=24
+if(x%2==0):
+  print(x,"is a Even number")
+else:
+  print(x,"is a odd number")
+  
+  24 is a Even number
+  
+  #elif : For providing multiple conditions
+time=17.30
+if(time<=12.00):
+  print("Good Morning!!!")
+elif(time<=16.00):
+  print("Good Afternoon!!")
+elif(time<=20.00):
+  print("Good Evening!!!")
+else:
+  print("Good Night!!!")
+  
+  Good Afternoon!!
